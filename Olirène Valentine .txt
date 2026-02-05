@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Olirène 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  padding-top: 60px;
+}
+
+h1 {
+  color: white;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+img {
+  width: 200px;
+  border-radius: 15px;
+}
+
+button {
+  padding: 14px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  margin: 15px;
+  cursor: pointer;
+}
+
+#yes {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#no {
+  background-color: #f44336;
+  color: white;
+  position: absolute;
+}
+
+#celebration {
+  display: none;
+  color: white;
+}
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f67fd63a7.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="question">
+  <h1>Olirène… veux-tu être ma Valentine ? 💖</h1>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <br><br>
+  <button id="yes">OUI 😍</button>
+  <button id="no">NON 😢</button>
+</div>
+
+<div class="container" id="celebration">
+  <h1>YAAAAAY !!! 🎉💘</h1>
+  <img src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif">
+  <p>Je t’aime Olirène ❤️</p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const question = document.getElementById("question");
+const celebration = document.getElementById("celebration");
+const music = document.getElementById("music");
+
+let yesSize = 18;
+
+// Musique quand elle touche l'écran
+document.body.addEventListener("click", () => {
+  music.play();
+});
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  yesSize += 6;
+  yesBtn.style.fontSize = yesSize + "px";
+}
+
+yesBtn.addEventListener("click", () => {
+  question.style.display = "none";
+  celebration.style.display = "block";
+  createHearts();
+});
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
